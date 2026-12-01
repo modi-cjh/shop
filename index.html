@@ -1,113 +1,75 @@
 <!doctype html>
-<html lang="es-CO">
+<html lang="km">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Voltio · Tecnología que se siente</title>
-  <meta name="description" content="Tienda de demostración: audífonos, carga, setup y wearables con envío a toda Colombia. Paga con Nequi, PSE, tarjeta o contraentrega.">
+  <title>Shop Name</title>
+  <meta name="description" content="Everyday goods imported from China. Order on Telegram and pay cash on delivery.">
+  <meta property="og:title" content="Shop Name">
+  <meta property="og:description" content="Everyday goods imported from China. Order on Telegram, cash on delivery.">
   <meta name="theme-color" content="#07080A">
-  <meta property="og:title" content="Voltio · Tecnología que se siente">
-  <meta property="og:description" content="Demo de página web y tienda online por Kilian Vega.">
-  <meta property="og:image" content="assets/img/audifonos-pulso.webp">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
-  <script src="assets/js/lento.js"></script>
   <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/i18n.js" defer></script>
   <script src="assets/js/app.js" defer></script>
-  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-  <script type="module" src="assets/js/scrub.js" onerror="document.getElementById('scrub').classList.add('is-static', 'no-gl')"></script>
 </head>
-<body data-page="home">
-  <a class="skip" href="#main">Saltar al contenido</a>
+<body data-page="home" data-title="title.home">
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <div class="topbar" id="site-topbar"></div>
   <header class="header" id="site-header"></header>
 
   <main id="main">
-    <section class="scrub" id="scrub" aria-labelledby="scrub-title">
-      <div class="scrub__stage">
-        <canvas class="scrub__canvas" aria-hidden="true"></canvas>
-        <img class="scrub__fallback" src="assets/img/earbuds-orbita.webp" alt="" width="1000" height="1000">
-        <div class="scrub__chapter wrap" data-ch="0">
-          <h1 class="scrub__title" id="scrub-title">Tecnología que se&nbsp;siente.</h1>
-          <p class="scrub__sub">Audio, carga y setup para tu día.<span class="scrub__hint"> Baja y abre el estuche.</span></p>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__inner">
+        <p class="hero__eyebrow" data-i18n="hero.eyebrow"></p>
+        <h1 class="hero__name" id="hero-title"><span data-shop-name>Shop Name</span> <span class="ph-badge ph-badge--lg" data-ph-badge>placeholder</span></h1>
+        <p class="hero__title" data-i18n="hero.title"></p>
+        <p class="hero__sub" data-i18n="hero.sub"></p>
+        <div class="hero__actions">
+          <a class="btn btn--blue btn--lg" href="#products"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8h14l-1 12.5H6L5 8Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg><span data-i18n="cta.shop"></span></a>
+          <a class="btn btn--ghost btn--lg" href="https://t.me/your_group" data-tg target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21.5 4-19 7.4c-.8.3-.8 1.2 0 1.5l4.6 1.5 1.8 5.4c.2.7 1.1.9 1.6.4l2.6-2.4 4.7 3.5c.6.4 1.4.1 1.6-.6L22.9 5.3c.2-.9-.6-1.6-1.4-1.3Z"/><path d="m7.2 14.4 10.3-6.6-7.4 8"/></svg><span data-i18n="cta.tg"></span></a>
+          <a class="btn btn--ghost btn--lg" href="https://facebook.com/your_page" data-fb target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3.5h-2.5A3.5 3.5 0 0 0 9 7v3H6.5v3.5H9v7h3.5v-7H15l.5-3.5h-3V7.5c0-.5.4-1 1-1H15V3.5Z"/></svg><span data-i18n="cta.fb"></span></a>
         </div>
-        <div class="scrub__chapter wrap" data-ch="1">
-          <p class="scrub__eyebrow">Earbuds Órbita</p>
-          <p class="scrub__big">Abres el estuche. Suena.</p>
-          <p class="scrub__sub">Bluetooth 5.3 y controles táctiles.</p>
-        </div>
-        <div class="scrub__chapter wrap" data-ch="2">
-          <p class="scrub__eyebrow">Batería</p>
-          <p class="scrub__big"><span class="num">30</span> horas de música.</p>
-          <p class="scrub__sub">6 h por carga y 24 h más con el estuche. Resistentes al sudor (IPX5).</p>
-        </div>
-        <div class="scrub__chapter wrap" data-ch="3">
-          <p class="scrub__eyebrow">Earbuds Órbita</p>
-          <p class="scrub__big"><span class="num">$139.900</span></p>
-          <p class="scrub__sub">Antes <s class="num">$179.900</s> · Garantía de 6 meses y pago contraentrega.</p>
-          <div class="scrub__actions">
-            <button class="btn btn--blue btn--lg" type="button" data-add="earbuds-orbita">Agregar al carrito</button>
-            <a class="btn btn--ghost btn--lg" href="producto.html?id=earbuds-orbita">Ver ficha</a>
-          </div>
-        </div>
-        <div class="scrub__meter" aria-hidden="true"><span class="scrub__meter-fill"></span></div>
-      </div>
-    </section>
-    <section class="bento-sec" id="bento" aria-labelledby="bento-title">
-      <div class="bento-sec__esc wrap">
-        <div class="bento-sec__head">
-          <h2 class="section__title" id="bento-title">Lo que más se pide</h2>
-          <p>Envío a toda Colombia y pagas como quieras.</p>
-        </div>
-        <div class="bento" id="bento-grid"></div>
+        <p class="ph-note" data-ph-link hidden></p>
+        <div class="hero__policy" data-policy></div>
       </div>
     </section>
 
-    <div class="band" aria-hidden="true"><p class="band__text">Audio · Carga · Setup · Wearables · Audio · Carga · Setup · Wearables</p></div>
-
-    <section class="section wrap" aria-labelledby="cats-title">
-      <h2 class="section__title" id="cats-title">Elige por lo que haces</h2>
-      <ul class="cats" id="cats"></ul>
-    </section>
-
-    <section class="section wrap" aria-labelledby="best-title">
+    <section class="section wrap" id="products" aria-labelledby="products-title">
       <div class="section__head">
-        <h2 class="section__title" id="best-title">Lo que más se llevan</h2>
-        <a class="link-arrow" href="tienda.html">Ver los 12 productos <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-      <div class="grid" id="best"></div>
-    </section>
-
-    <section class="combos" id="combos" aria-labelledby="combos-title">
-      <div class="wrap">
-        <div class="combos__head">
-          <h2 class="section__title" id="combos-title">Combos que cargan más</h2>
-          <p>Arma tu kit completo y paga menos que comprando por separado. Todos superan el envío gratis.</p>
+        <div>
+          <h2 class="section__title" id="products-title" data-i18n="products.title"></h2>
+          <p class="muted section__note" data-i18n="products.note"></p>
         </div>
-        <div class="combo-list" id="combo-list"></div>
+        <a class="link-arrow" href="tienda.html"><span data-i18n="seeAll"></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
+      <div class="grid" id="home-grid"></div>
     </section>
 
-    <section class="section wrap" aria-labelledby="reviews-title">
-      <div class="section__head">
-        <h2 class="section__title" id="reviews-title">Lo que dicen</h2>
-        <p class="muted">Reseñas de demostración</p>
-      </div>
-      <div class="reviews" id="review-list"></div>
+    <section class="section wrap" id="delivery" aria-labelledby="delivery-title">
+      <h2 class="section__title" id="delivery-title" data-i18n="howto.title"></h2>
+      <ol class="howto">
+        <li><span class="howto__n">1</span><span data-i18n="howto.1"></span></li>
+        <li><span class="howto__n">2</span><span data-i18n="howto.2"></span></li>
+        <li><span class="howto__n">3</span><span data-i18n="howto.3"></span></li>
+        <li><span class="howto__n">4</span><span data-i18n="howto.4"></span></li>
+      </ol>
+      <div class="howto__policy" data-policy></div>
     </section>
 
-    <section class="section wrap faq-wrap" id="preguntas" aria-labelledby="faq-title">
-      <h2 class="section__title" id="faq-title">Preguntas frecuentes</h2>
+    <section class="section wrap faq-wrap" id="faq" aria-labelledby="faq-title">
+      <h2 class="section__title" id="faq-title" data-i18n="faq.title"></h2>
       <div class="faq-list" id="faq-list"></div>
     </section>
 
     <section class="close wrap" aria-labelledby="close-title">
-      <h2 class="close__title" id="close-title">¿No sabes cuál elegir?</h2>
-      <p>Escríbenos y te recomendamos según tu celular, tu presupuesto y lo que vas a hacer.</p>
+      <h2 class="close__title" id="close-title" data-i18n="close.title"></h2>
+      <p data-i18n="close.text"></p>
       <div class="close__actions">
-        <a class="btn btn--blue btn--lg" id="wa-close" href="#" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.4 21.8l4.9-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 19.9Z"/></svg>Hablar por WhatsApp</a>
-        <a class="btn btn--ghost btn--lg" href="tienda.html">Ver la tienda</a>
+        <a class="btn btn--blue btn--lg" href="https://t.me/your_group" data-tg target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21.5 4-19 7.4c-.8.3-.8 1.2 0 1.5l4.6 1.5 1.8 5.4c.2.7 1.1.9 1.6.4l2.6-2.4 4.7 3.5c.6.4 1.4.1 1.6-.6L22.9 5.3c.2-.9-.6-1.6-1.4-1.3Z"/><path d="m7.2 14.4 10.3-6.6-7.4 8"/></svg><span data-i18n="cta.chat"></span></a>
+        <a class="btn btn--ghost btn--lg" href="https://facebook.com/your_page" data-fb target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3.5h-2.5A3.5 3.5 0 0 0 9 7v3H6.5v3.5H9v7h3.5v-7H15l.5-3.5h-3V7.5c0-.5.4-1 1-1H15V3.5Z"/></svg><span data-i18n="cta.fb"></span></a>
+        <p class="ph-note" data-ph-link hidden></p>
       </div>
     </section>
   </main>

@@ -1,109 +1,75 @@
 <!doctype html>
-<html lang="es-CO">
+<html lang="km">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Finalizar compra · Voltio</title>
+  <title>Shop Name</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#07080A">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
-  <script src="assets/js/lento.js"></script>
   <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/i18n.js" defer></script>
   <script src="assets/js/app.js" defer></script>
-  <script src="https://checkout.wompi.co/widget.js" defer></script>
 </head>
-<body data-page="checkout">
-  <a class="skip" href="#main">Saltar al contenido</a>
+<body data-page="checkout" data-title="title.checkout">
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <div class="topbar" id="site-topbar"></div>
   <header class="header" id="site-header"></header>
 
   <main id="main" class="wrap page">
     <div id="checkout-main">
       <div class="page__head">
-        <h1 class="page__title">Finalizar compra</h1>
+        <h1 class="page__title" data-i18n="checkout.title"></h1>
       </div>
-      <p class="demo-banner"><strong>Tienda de demostración.</strong> Puedes probar un pago real en modo prueba de Wompi: llena el formulario con datos inventados, elige <strong>Pago en línea</strong> y usa los datos de prueba que aparecen ahí. No se cobra dinero.</p>
+      <p class="demo-banner" data-i18n="checkout.banner"></p>
+      <div class="checkout__policy" data-policy></div>
 
       <div class="checkout">
         <form class="checkout__form" id="checkout-form" novalidate>
           <fieldset class="block">
-            <legend class="block__title"><span class="block__n">1</span>Datos de entrega</legend>
+            <legend class="block__title"><span class="block__n">1</span><span data-i18n="checkout.details"></span></legend>
             <div class="fields">
               <div class="field field--full">
-                <label for="f-nombre">Nombre completo</label>
-                <input id="f-nombre" name="nombre" autocomplete="name" aria-describedby="e-nombre" required>
-                <p class="field__error" id="e-nombre"></p>
+                <label for="f-name" data-i18n="f.name"></label>
+                <input id="f-name" name="name" autocomplete="name" aria-describedby="e-name" required>
+                <p class="field__error" id="e-name"></p>
               </div>
               <div class="field">
-                <label for="f-celular">Celular</label>
-                <input id="f-celular" name="celular" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="3001234567" aria-describedby="e-celular" required>
-                <p class="field__error" id="e-celular"></p>
+                <label for="f-phone" data-i18n="f.phone"></label>
+                <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="012 345 678" aria-describedby="e-phone" required>
+                <p class="field__error" id="e-phone"></p>
               </div>
               <div class="field">
-                <label for="f-departamento">Departamento</label>
-                <select id="f-departamento" name="departamento" autocomplete="address-level1" aria-describedby="e-departamento" required>
-                  <option value="">Elige…</option>
-                  <option>Amazonas</option><option>Antioquia</option><option>Arauca</option><option>Atlántico</option><option>Bogotá D.C.</option><option>Bolívar</option><option>Boyacá</option><option>Caldas</option><option>Caquetá</option><option>Casanare</option><option>Cauca</option><option>Cesar</option><option>Chocó</option><option>Córdoba</option><option>Cundinamarca</option><option>Guainía</option><option>Guaviare</option><option>Huila</option><option>La Guajira</option><option>Magdalena</option><option>Meta</option><option>Nariño</option><option>Norte de Santander</option><option>Putumayo</option><option>Quindío</option><option>Risaralda</option><option>San Andrés y Providencia</option><option>Santander</option><option>Sucre</option><option>Tolima</option><option>Valle del Cauca</option><option>Vaupés</option><option>Vichada</option>
-                </select>
-                <p class="field__error" id="e-departamento"></p>
-              </div>
-              <div class="field">
-                <label for="f-ciudad">Ciudad o municipio</label>
-                <input id="f-ciudad" name="ciudad" autocomplete="address-level2" aria-describedby="e-ciudad" required>
-                <p class="field__error" id="e-ciudad"></p>
-              </div>
-              <div class="field">
-                <label for="f-barrio">Barrio <span class="optional">(opcional)</span></label>
-                <input id="f-barrio" name="barrio">
+                <label for="f-province" data-i18n="f.province"></label>
+                <select id="f-province" name="province" autocomplete="address-level1" aria-describedby="e-province" required></select>
+                <p class="field__error" id="e-province"></p>
               </div>
               <div class="field field--full">
-                <label for="f-direccion">Dirección</label>
-                <input id="f-direccion" name="direccion" autocomplete="street-address" placeholder="Calle 38 # 30-15, apto 402" aria-describedby="e-direccion" required>
-                <p class="field__error" id="e-direccion"></p>
+                <label for="f-address" data-i18n="f.address"></label>
+                <input id="f-address" name="address" autocomplete="street-address" data-i18n-ph="f.address.ph" aria-describedby="e-address" required>
+                <p class="field__error" id="e-address"></p>
+              </div>
+              <div class="field field--full">
+                <label for="f-note"><span data-i18n="f.note"></span> <span class="optional" data-i18n="optional"></span></label>
+                <input id="f-note" name="note">
               </div>
             </div>
           </fieldset>
 
           <fieldset class="block">
-            <legend class="block__title"><span class="block__n">2</span>Método de pago</legend>
-            <div class="methods">
-              <label class="method">
-                <input type="radio" name="metodo" value="contraentrega" checked>
-                <span class="method__body"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span><strong>Contraentrega</strong><small>Pagas en efectivo al recibir</small></span></span>
-              </label>
-              <label class="method">
-                <input type="radio" name="metodo" value="wompi">
-                <span class="method__body"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6.5 15h4"/></svg><span><strong>Pago en línea</strong><small>Nequi, PSE o tarjeta</small></span></span>
-              </label>
-            </div>
-
-            <div class="method-panel" data-method-panel="contraentrega">
-              <p>Paga en efectivo cuando el mensajero te entregue el pedido. Sin costo adicional.</p>
-            </div>
-            <div class="method-panel" data-method-panel="wompi" hidden>
-              <p>Se abre la ventana segura de Wompi para pagar con Nequi, PSE o tarjeta.</p>
-              <div class="prueba">
-                <p class="prueba__titulo">Datos de prueba de Wompi · no se cobra dinero</p>
-                <dl class="prueba__datos">
-                  <div><dt>Tarjeta aprobada</dt><dd><code>4242 4242 4242 4242</code></dd></div>
-                  <div><dt>Tarjeta rechazada</dt><dd><code>4111 1111 1111 1111</code></dd></div>
-                  <div><dt>Nequi aprobado</dt><dd><code>3991111111</code></dd></div>
-                </dl>
-                <p class="muted">Con tarjeta, usa cualquier fecha futura y CVV 123. Otros números dan "error en el pago".</p>
-              </div>
-            </div>
+            <legend class="block__title"><span class="block__n">2</span><span data-i18n="checkout.payment"></span></legend>
+            <p class="cod-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span data-i18n="checkout.cod"></span></p>
           </fieldset>
 
           <p class="form-status" id="form-status" role="alert"></p>
           <button class="btn btn--blue btn--lg btn--block pay-btn" id="pay-btn" type="submit">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>
-            <span id="pay-label">Confirmar pedido</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21.5 4-19 7.4c-.8.3-.8 1.2 0 1.5l4.6 1.5 1.8 5.4c.2.7 1.1.9 1.6.4l2.6-2.4 4.7 3.5c.6.4 1.4.1 1.6-.6L22.9 5.3c.2-.9-.6-1.6-1.4-1.3Z"/><path d="m7.2 14.4 10.3-6.6-7.4 8"/></svg>
+            <span id="pay-label" data-i18n="sendTg"></span>
           </button>
         </form>
 
-        <aside class="summary" id="summary" aria-label="Resumen del pedido"></aside>
+        <aside class="summary" id="summary" data-i18n-aria="summary"></aside>
       </div>
     </div>
   </main>

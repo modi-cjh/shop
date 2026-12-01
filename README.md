@@ -1,45 +1,65 @@
-# Voltio · Store Demo
+# Shop Name · Cambodia online shop (static)
 
-**Live demo: https://kilianvega-dev.github.io/voltio-demo/**
+**Live site:** https://modi-cjh.github.io/shop/
 
-A landing page plus a complete online store for a fictional Colombian tech-accessories shop. It is built mobile-first, because most customers arrive from WhatsApp or Instagram on their phones. The site is in Spanish and prices are in COP.
+A mobile-first shop website for a Cambodian retail shop that imports goods from China and sells through Facebook and TikTok. Customers add products to a cart and send the order to a **Telegram group**; payment is **cash on delivery (COD)**. There is no online payment and no backend.
 
-The store, its products, prices and reviews are fictional. Online payments go through Wompi in sandbox mode (no real money): a small Cloudflare Worker in `pagos/` computes the total from `data.js`, signs the payment and checks its status with Wompi.
+> Forked from [voltio-demo](https://github.com/kilianvega-dev/voltio-demo) by Kilian Vega (MIT License). See [CREDITS.md](CREDITS.md).
 
-<p align="center">
-  <img src="screenshots/desktop.jpg" width="68%" alt="Desktop home page">
-  <img src="screenshots/mobile.jpg" width="24%" alt="Mobile cart drawer">
-</p>
+**Everything is a placeholder for now:** the shop name ("Shop Name"), the 6 products, the images, and the Telegram/Facebook links are examples and are labelled as such on the site.
 
 ## Features
 
-- **Landing page:** featured products you can add to the cart straight from the first screen, category index, best sellers, product bundles, reviews and FAQ.
-- **Shop:** category filters, accent-insensitive search and sorting by price or rating.
-- **Product page:** gallery with a detail view, previous price and discount, specs, the bundle the product belongs to, and related products.
-- **Cart drawer:** the cart button is a battery that charges toward the free-shipping threshold. The drawer suggests the cheapest product that unlocks free shipping. The cart is kept in `localStorage` and synced across tabs.
-- **Checkout:** delivery form with inline validation, and Colombian payment methods (cash on delivery, Nequi, PSE, card), each with its own fields. It also offers "order through WhatsApp", which sends the whole cart as one pre-filled message.
-- **Confirmation page:** order number, delivery steps and a button to send the order by WhatsApp.
-- **Accessibility:** keyboard-friendly, native `<dialog>` for the cart, live announcements when you add products, and motion that respects `prefers-reduced-motion`.
+- **Three languages:** Khmer (default), English and 中文. Switcher at the top of every page; the choice is saved in the browser (`localStorage`).
+- **Prices in USD** (`$2.50`).
+- **Delivery policy:** cash on delivery; free delivery to Phnom Penh and Kandal from $8, to other provinces from $10; a small fee below that. The cart and checkout calculate it from the province the customer picks.
+- **Orders through Telegram:** the cart and checkout open `https://t.me/your_group?text=…` with the order pre-filled (shop name, items, quantities, prices, delivery, total, and the customer's name/phone/province/address if entered).
+- **Pages:** home (`index.html`), products (`tienda.html`), product detail (`producto.html?id=…`), checkout (`checkout.html`), confirmation (`confirmacion.html`).
+- Plain HTML, CSS and JavaScript. No framework, no build step, no external scripts. Works on any static host, including GitHub Pages (all links are relative).
 
-## Stack
+## How to edit the shop
 
-Plain HTML, CSS and JavaScript, with no framework and no build step. It runs on any static host. All the store content lives in `assets/js/data.js`, so the template can be adapted to another business by editing that one file.
+Almost everything lives in **`assets/js/data.js`**:
+
+| What | Where in `data.js` |
+|---|---|
+| Shop name | `store.name` (set `store.namePlaceholder: false` to hide the "placeholder" badge) |
+| Telegram link for orders | `store.telegram` (e.g. `"https://t.me/my_shop_group"`) |
+| Facebook page | `store.facebook` (set `store.linksPlaceholder: false` to hide the "placeholder link" notes) |
+| Free-delivery thresholds | `store.freeDelivery.local` (Phnom Penh & Kandal) and `store.freeDelivery.provinces` |
+| Which provinces count as "local" | `store.localProvinces` (ids from the `provinces` list) |
+| Delivery fee below the threshold | `store.shippingFee` |
+| Default language | `store.defaultLang` (`"km"`, `"en"` or `"zh"`) |
+| Products | `products` — each has `id`, `category`, `price` (USD number), `img`, and `name` / `short` / `specs` in `{ km, en, zh }` |
+| Product categories | `categories` |
+| FAQ | `faq` (`{local}`, `{provinces}`, `{fee}` are replaced with the delivery settings) |
+| Province list | `provinces` |
+
+**Adding a real product:** copy one product block, give it a unique `id` (letters, numbers, dashes), set the price, put the photo in `assets/img/` (keep it small, e.g. a 600×600 WebP under ~60 KB) and point `img` to it with a relative path like `"assets/img/my-product.webp"`. Remove `example: true` so the "Example" badge disappears. Delete the example products you don't need.
+
+**Interface text** (buttons, headings, checkout labels, messages) is in `assets/js/i18n.js`, one block per language.
+
+## Files
 
 ```
 index.html, tienda.html, producto.html, checkout.html, confirmacion.html
-assets/css/styles.css   design tokens, layout, components
-assets/js/data.js       products, bundles, reviews, FAQ, store settings
-assets/js/app.js        cart, battery meter, drawer, page rendering, checkout
+assets/js/data.js     shop settings, products, FAQ, provinces  ← edit this
+assets/js/i18n.js     interface text in km / en / zh
+assets/js/app.js      cart, delivery calculation, language switch, Telegram order message
+assets/css/styles.css styles
+assets/img/           favicon and placeholder product images
 ```
 
-Fonts (Archivo and Figtree) are self-hosted as variable WOFF2 files.
+To preview locally, serve the folder with any static server, e.g. `python3 -m http.server` and open http://localhost:8000/.
 
-## Credits
+## ការណែនាំខ្លី (Khmer)
 
-Product photos: Unsplash ([Unsplash License](https://unsplash.com/license)), listed in [CREDITS.md](CREDITS.md).
+កែឈ្មោះហាង តំណ Telegram/Facebook តម្លៃដឹកជញ្ជូន និងផលិតផល នៅក្នុងឯកសារ `assets/js/data.js`។
 
-Designed and built by **Kilian Vega**.
+## 简要说明（中文）
+
+店名、Telegram/Facebook 链接、运费规则和商品都在 `assets/js/data.js` 中修改。界面文字在 `assets/js/i18n.js`。
 
 ## License
 
-MIT
+MIT — see [LICENSE](LICENSE). Original template © 2026 Kilian Vega.
