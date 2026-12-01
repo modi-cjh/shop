@@ -15,7 +15,7 @@
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: light only;
   --bg: #FFFFFF;
   --bg-deep: #F6F7F5;
   --bg-2: #F4F5F2;
@@ -84,7 +84,7 @@ html { scrollbar-color: #C9CDC5 var(--bg-deep); }
 .muted { color: var(--ink-3); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .wrap { width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; }
-.skip { position: absolute; left: 16px; top: -60px; z-index: 50; background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 99px; font-weight: 600; }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 50; background: var(--acc); color: var(--acc-ink); padding: 10px 16px; border-radius: 99px; font-weight: 600; }
 .skip:focus { top: 12px; }
 
 .icon {
@@ -106,7 +106,7 @@ html { scrollbar-color: #C9CDC5 var(--bg-deep); }
 .btn:disabled { cursor: not-allowed; opacity: 0.6; }
 /* shortcut: nombre heredado (btn--blue ya es lima), renombrar si se rehace app.js */
 .btn--blue { background: var(--acc); color: var(--acc-ink); }
-.btn--white { background: var(--ink); color: var(--bg); }
+.btn--white { background: var(--bg); border-color: var(--line); color: var(--ink); }
 .btn--ghost { border-color: var(--line); color: var(--ink); }
 .btn--sm { min-height: 38px; padding: 0 14px; font-size: 0.875rem; }
 .btn--sm:has(> .icon:first-child) { padding-left: 12px; }
@@ -116,7 +116,7 @@ html { scrollbar-color: #C9CDC5 var(--bg-deep); }
 .btn--block { width: 100%; }
 @media (hover: hover) {
   .btn--blue:hover { background: var(--acc-2); }
-  .btn--white:hover { background: #2A2E29; }
+  .btn--white:hover { background: var(--bg-2); border-color: var(--ink-3); }
   .btn--ghost:hover { border-color: var(--ink-3); background: var(--bg-2); }
 }
 
@@ -427,7 +427,7 @@ html { scrollbar-color: #C9CDC5 var(--bg-deep); }
   transition: scale 350ms var(--resorte), translate 350ms var(--resorte), background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
 }
 .chip:active { scale: 0.96; translate: none; }
-.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.chip[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: var(--acc-ink); }
 @media (hover: hover) { .chip[aria-pressed="false"]:hover { border-color: var(--ink-3); color: var(--ink); } }
 .sort { display: flex; align-items: center; gap: 10px; color: var(--ink-3); font-size: 0.9rem; }
 .sort select { width: auto; min-width: 200px; }
