@@ -2,7 +2,7 @@
 
 **Live site:** https://modi-cjh.github.io/shop/
 
-A mobile-first shop website for a Cambodian retail shop that imports goods from China and sells through Facebook and TikTok. Customers add products to a cart and send the order to a **Telegram group**; payment is **cash on delivery (COD)**. There is no online payment and no backend.
+A mobile-first shop website for a Cambodian retail shop that imports goods from China and sells through Facebook and TikTok. Customers add products to a cart and send the order to a **Telegram group**; payment is **prepaid by ABA / KHQR** inside Telegram. There is no payment on the website and no backend.
 
 > Forked from [voltio-demo](https://github.com/kilianvega-dev/voltio-demo) by Kilian Vega (MIT License). See [CREDITS.md](CREDITS.md).
 
@@ -12,8 +12,9 @@ A mobile-first shop website for a Cambodian retail shop that imports goods from 
 
 - **Three languages:** Khmer (default), English and 中文. Switcher at the top of every page; the choice is saved in the browser (`localStorage`).
 - **Prices in USD** (`$2.50`).
-- **Delivery policy:** cash on delivery; free delivery to Phnom Penh and Kandal from $8, to other provinces from $10; a small fee below that. The cart and checkout calculate it from the province the customer picks.
-- **Orders through Telegram:** the cart and checkout open `https://t.me/your_group?text=…` with the order pre-filled (shop name, items, quantities, prices, delivery, total, and the customer's name/phone/province/address if entered).
+- **Payment:** prepaid by ABA KHQR. Flow: (1) the customer sends the order in Telegram, (2) the shop sends the ABA KHQR / payment details privately in the Telegram chat, (3) the customer pays and sends a payment screenshot in Telegram, (4) the shop ships. No QR code, account number or other payment details are published on the site.
+- **Delivery policy:** free delivery to Phnom Penh and Kandal from $8, to other provinces from $10; a small fee below that. The cart and checkout calculate it from the province the customer picks.
+- **Orders through Telegram:** the cart and checkout open `https://t.me/your_group?text=…` with the order pre-filled (shop name, items, quantities, prices, delivery, total, an ABA KHQR payment note asking for the payment screenshot, and the customer's name/phone/province/address if entered).
 - **Pages:** home (`index.html`), products (`tienda.html`), product detail (`producto.html?id=…`), checkout (`checkout.html`), confirmation (`confirmacion.html`).
 - Plain HTML, CSS and JavaScript. No framework, no build step, no external scripts. Works on any static host, including GitHub Pages (all links are relative).
 

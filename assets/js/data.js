@@ -138,11 +138,11 @@ window.SHOP = {
       },
     },
     {
-      q: { km: "តើអាចបង់ប្រាក់ពេលទទួលទំនិញបានទេ?", en: "Can I pay cash on delivery?", zh: "可以货到付款吗？" },
+      q: { km: "តើបង់ប្រាក់ដោយរបៀបណា? អាចបង់ពេលទទួលទំនិញបានទេ?", en: "How do I pay? Can I pay at delivery?", zh: "怎么付款？可以收货时再付吗？" },
       a: {
-        km: "បាន។ អ្នកបង់ជាសាច់ប្រាក់ទៅអ្នកដឹកជញ្ជូន ពេលទទួលទំនិញ។",
-        en: "Yes. You pay the courier in cash when you receive your order.",
-        zh: "可以。收到货时付现金给快递员。",
+        km: "មិនបានទេ។ ការបង់ប្រាក់ត្រូវធ្វើជាមុនតាម ABA KHQR ក្នុង Telegram៖ ផ្ញើការបញ្ជាទិញ → យើងផ្ញើព័ត៌មានបង់ប្រាក់ជាឯកជនក្នុង chat → បង់តាម KHQR ហើយផ្ញើរូបថតបង្កាន់ដៃ → យើងដឹកជូន។",
+        en: "Not at delivery — payment is prepaid by ABA KHQR in Telegram: send your order → we send the payment details privately in the chat → pay by KHQR and send the payment screenshot → we ship.",
+        zh: "不可以。需通过 Telegram 用 ABA KHQR 预付款：发送订单 → 我们在聊天中私下发送付款信息 → 用 KHQR 付款并发送付款截图 → 我们发货。",
       },
     },
     {
@@ -156,9 +156,9 @@ window.SHOP = {
     {
       q: { km: "តើបញ្ជាទិញដោយរបៀបណា?", en: "How do I order?", zh: "如何下单？" },
       a: {
-        km: "ដាក់ទំនិញក្នុងកន្ត្រក បំពេញព័ត៌មាន រួចចុច «ផ្ញើការបញ្ជាទិញតាម Telegram»។ យើងនឹងបញ្ជាក់ការបញ្ជាទិញជាមួយអ្នក។",
-        en: "Add items to your cart, fill in your details and press “Send order on Telegram”. We will confirm the order with you.",
-        zh: "把商品加入购物车，填写信息后点击“通过 Telegram 发送订单”，我们会与你确认订单。",
+        km: "ដាក់ទំនិញក្នុងកន្ត្រក បំពេញព័ត៌មាន រួចចុច «ផ្ញើការបញ្ជាទិញតាម Telegram»។ យើងនឹងផ្ញើព័ត៌មានបង់ប្រាក់ ABA KHQR ក្នុង Telegram។ បង់រួច សូមផ្ញើរូបថតបង្កាន់ដៃ ហើយយើងដឹកជូន។",
+        en: "Add items to your cart, fill in your details and press “Send order on Telegram”. We send the ABA KHQR payment details in Telegram; once you pay and send the screenshot, we ship.",
+        zh: "把商品加入购物车，填写信息后点击“通过 Telegram 发送订单”。我们会在 Telegram 中发送 ABA KHQR 付款信息；你付款并发送截图后，我们发货。",
       },
     },
     {

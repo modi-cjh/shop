@@ -57,7 +57,7 @@
     minus: '<path d="M5 12h14"/>',
     trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
     truck: '<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
-    cash: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/>',
+    pay: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
     arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
     check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
     box: '<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9Z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/>',
@@ -316,7 +316,7 @@
   function policyHTML() {
     const local = fmt(S.freeDelivery.local), prov = fmt(S.freeDelivery.provinces);
     return `<ul class="policy" aria-label="${esc(t("policy.label"))}">
-      <li class="policy__item">${icon("cash")}<div><strong>${esc(t("policy.cod"))}</strong><span>${esc(t("policy.cod.text"))}</span></div></li>
+      <li class="policy__item">${icon("pay")}<div><strong>${esc(t("policy.pay"))}</strong><span>${esc(t("policy.pay.text"))}</span></div></li>
       <li class="policy__item">${icon("truck")}<div><strong>${esc(t("policy.local"))}</strong><span>${esc(t("policy.over", { amount: local }))}</span></div></li>
       <li class="policy__item">${icon("truck")}<div><strong>${esc(t("policy.prov"))}</strong><span>${esc(t("policy.over", { amount: prov }))}</span></div></li>
     </ul>
@@ -516,7 +516,7 @@
               </div>
               <a class="btn btn--ghost btn--block" href="${esc(tgLink(`${shop()}\n${t("msg.ask", { name: pName(p), price: fmt(p.price) })}`))}" target="_blank" rel="noopener">${icon("telegram")} ${esc(t("askTg"))}</a>
               <ul class="perks">
-                <li>${icon("cash")}<span><strong>${esc(t("policy.cod"))}</strong>${esc(t("policy.cod.text"))}</span></li>
+                <li>${icon("pay")}<span><strong>${esc(t("policy.pay"))}</strong>${esc(t("policy.pay.text"))}</span></li>
                 <li>${icon("truck")}<span><strong>${esc(t("perk.delivery"))}</strong><span data-charge-label></span></span></li>
               </ul>
               <h2 class="pdp__h">${esc(t("details"))}</h2>
@@ -648,8 +648,9 @@
           </div>
           <ol class="steps">
             <li class="is-done"><span>${icon("telegram")}</span><div><strong>${esc(t("confirm.s1"))}</strong><p>${esc(t("confirm.s1p"))}</p></div></li>
-            <li><span>${icon("check")}</span><div><strong>${esc(t("confirm.s2"))}</strong><p>${esc(t("confirm.s2p", { phone: c.phone || "" }))}</p></div></li>
-            <li><span>${icon("cash")}</span><div><strong>${esc(t("confirm.s3"))}</strong><p>${esc(t("confirm.s3p", { total: fmt(o.totals.total) }))}</p></div></li>
+            <li><span>${icon("telegram")}</span><div><strong>${esc(t("confirm.s2"))}</strong><p>${esc(t("confirm.s2p", { phone: c.phone || "" }))}</p></div></li>
+            <li><span>${icon("pay")}</span><div><strong>${esc(t("confirm.s3"))}</strong><p>${esc(t("confirm.s3p", { total: fmt(o.totals.total) }))}</p></div></li>
+            <li><span>${icon("truck")}</span><div><strong>${esc(t("confirm.s4"))}</strong><p>${esc(t("confirm.s4p"))}</p></div></li>
           </ol>
           <div class="confirm__grid">
             <section class="confirm__box" aria-labelledby="c-items">
@@ -661,7 +662,7 @@
               <h2 id="c-ship">${esc(t("confirm.delivery"))}</h2>
               <p>${esc(c.name)}<br>${esc(c.phone)}<br>${esc(c.address)}<br>${esc(provinceName(c.province))}</p>
               <h2>${esc(t("confirm.payment"))}</h2>
-              <p>${esc(t("policy.cod"))}</p>
+              <p>${esc(t("policy.pay"))}<br><span class="muted">${esc(t("checkout.pay"))}</span></p>
             </section>
           </div>`;
       },
